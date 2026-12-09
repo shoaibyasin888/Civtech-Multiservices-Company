@@ -1,0 +1,185 @@
+:root {
+  --navy: #050505;
+  --royal: #ffd400;
+}
+
+body {
+  font-family: Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+}
+
+.service-card {
+  transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+}
+
+.service-card:hover {
+  transform: translateY(-6px);
+  border-color: #facc15;
+  box-shadow: 0 18px 35px rgba(0, 0, 0, 0.12);
+}
+
+.reveal {
+  opacity: 0;
+  transform: translateY(18px);
+  transition: opacity 0.6s ease, transform 0.6s ease;
+}
+
+.reveal.visible {
+  opacity: 1;
+  transform: none;
+}
+
+.honeypot {
+  position: absolute;
+  left: -10000px;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+}
+
+.whatsapp-float {
+  position: fixed;
+  right: 1.25rem;
+  bottom: 1.25rem;
+  z-index: 60;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 3.5rem;
+  height: 3.5rem;
+  border-radius: 9999px;
+  background: #22c55e;
+  color: #fff;
+  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.28);
+  transition: transform 0.2s ease, background 0.2s ease;
+}
+
+.whatsapp-float:hover {
+  transform: translateY(-3px);
+  background: #16a34a;
+}
+
+.cursor-ring,
+.cursor-dot,
+.cursor-particle {
+  position: fixed;
+  top: 0;
+  left: 0;
+  pointer-events: none;
+  z-index: 9999;
+  border-radius: 9999px;
+  will-change: transform, opacity;
+}
+
+.cursor-ring {
+  width: 36px;
+  height: 36px;
+  border: 2px solid rgba(29, 78, 216, 0.65);
+  box-shadow: 0 0 18px rgba(29, 78, 216, 0.35);
+}
+
+.cursor-dot {
+  width: 7px;
+  height: 7px;
+  background: var(--royal);
+}
+
+.cursor-particle {
+  width: 6px;
+  height: 6px;
+  background: rgba(29, 78, 216, 0.55);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .reveal {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+
+  .service-card,
+  .whatsapp-float {
+    transition: none;
+  }
+}
+
+html { scroll-behavior: smooth; }
+section[id], main[id] { scroll-margin-top: 96px; }
+
+/* Hero slideshow: GMB/Tech -> Civil -> Real Estate, auto + cursor */
+.hero-slider { position: relative; aspect-ratio: 3 / 2; overflow: hidden; background: #050505; cursor: pointer; }
+.hero-slide { position: absolute; inset: 0; margin: 0; opacity: 0; transition: opacity 0.9s ease; pointer-events: none; }
+.hero-slide.is-active { opacity: 1; pointer-events: auto; }
+.hero-slide img { width: 100%; height: 100%; object-fit: cover; display: block; transform: scale(1.02); transition: transform 4.5s ease; }
+.hero-slide.is-active img { transform: scale(1.08); }
+.hero-slide figcaption { position: absolute; left: 0; right: 0; bottom: 0; padding: 2.2rem 1.25rem 1rem; color: #fff; background: linear-gradient(transparent, rgba(0,0,0,0.88)); display: flex; flex-direction: column; gap: 0.15rem; }
+.hero-slide figcaption strong { font-size: 1.15rem; }
+.hero-slide figcaption span { font-size: 0.82rem; color: #fde047; }
+.hero-dots { position: absolute; right: 1rem; bottom: 1rem; display: flex; gap: 0.45rem; z-index: 2; }
+.hero-dot { width: 0.65rem; height: 0.65rem; border-radius: 9999px; border: 2px solid #FFD400; background: transparent; padding: 0; cursor: pointer; opacity: 0.75; }
+.hero-dot.is-active { background: #FFD400; opacity: 1; }
+
+/* Responsive polish: Android, iPhone, tablet, laptop, desktop */
+html, body { overflow-x: hidden; }
+img, iframe, video { max-width: 100%; }
+a, p, li { overflow-wrap: break-word; }
+@media (max-width: 1023px) {
+  .hero-slider { aspect-ratio: 16 / 10; }
+}
+@media (max-width: 639px) {
+  .hero-slider { aspect-ratio: 4 / 3; }
+  .hero-slide figcaption { padding: 1.6rem 1rem 0.85rem; }
+  .hero-slide figcaption strong { font-size: 1rem; }
+  .hero-slide figcaption span { font-size: 0.75rem; }
+  .hero-dots { right: 0.75rem; bottom: 0.75rem; }
+  section[id], main[id] { scroll-margin-top: 84px; }
+}
+@media (min-width: 1536px) {
+  .hero-slider { aspect-ratio: 16 / 9; }
+}
+
+
+/* CEO photo changer: cursor / tap / auto, like the hero slideshow */
+.ceo-slider { position: relative; height: 24rem; overflow: hidden; border-radius: 0.75rem; background: #050505; cursor: pointer; outline: none; }
+.ceo-slider:focus-visible { box-shadow: 0 0 0 3px #FFD400; }
+.ceo-slide { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: top; opacity: 0; transform: scale(1.04); transition: opacity 0.8s ease, transform 0.8s ease; }
+.ceo-slide.is-active { opacity: 1; transform: scale(1); }
+.ceo-dots { position: absolute; top: 0.85rem; right: 0.85rem; display: flex; gap: 0.4rem; }
+.ceo-dot { width: 0.6rem; height: 0.6rem; border-radius: 9999px; border: 2px solid #FFD400; background: transparent; }
+.ceo-dot.is-active { background: #FFD400; }
+@media (max-width: 639px) { .ceo-slider { height: 21rem; } }
+
+
+/* Yellow light hover: content pops up with glowing yellow edges */
+.service-card, .hover-pop { transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease; will-change: transform; }
+.reveal.service-card:hover, .reveal.hover-pop:hover, .hover-pop:hover {
+  transform: translateY(-8px) scale(1.02);
+  border-color: #FFD400;
+  box-shadow: 0 0 0 2px #FFD400, 0 0 28px rgba(255, 212, 0, 0.55), 0 24px 45px rgba(0, 0, 0, 0.20);
+  z-index: 2;
+}
+#services .service-card:hover h3 { color: #8A6D00; }
+#ai-services .service-card:hover { background: rgba(255, 212, 0, 0.08); }
+#ai-services .service-card:hover h3 { color: #FFD400; }
+@media (hover: none) {
+  .reveal.service-card:hover, .reveal.hover-pop:hover, .hover-pop:hover { transform: none; }
+}
+
+
+/* Yellow light hover on buttons: same pop-up glow as content cards */
+a[class~="rounded-lg"], button[class~="rounded-lg"], .whatsapp-float, .hero-dot {
+  transition: transform 0.25s ease, box-shadow 0.25s ease, background-color 0.25s ease, color 0.25s ease;
+}
+a[class~="rounded-lg"]:hover, button[class~="rounded-lg"]:hover:not(:disabled) {
+  transform: translateY(-3px) scale(1.03);
+  box-shadow: 0 0 0 2px #FFD400, 0 0 24px rgba(255, 212, 0, 0.65), 0 14px 28px rgba(0, 0, 0, 0.22);
+}
+a[class~="rounded-lg"]:active, button[class~="rounded-lg"]:active:not(:disabled) {
+  transform: translateY(-1px) scale(1.01);
+}
+.whatsapp-float:hover {
+  box-shadow: 0 0 0 2px #FFD400, 0 0 26px rgba(255, 212, 0, 0.65), 0 16px 32px rgba(0, 0, 0, 0.28);
+}
+.hero-dot:hover { transform: scale(1.35); box-shadow: 0 0 14px rgba(255, 212, 0, 0.9); }
+@media (hover: none) {
+  a[class~="rounded-lg"]:hover, button[class~="rounded-lg"]:hover { transform: none; }
+}

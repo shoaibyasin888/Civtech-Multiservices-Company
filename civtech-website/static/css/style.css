@@ -138,14 +138,10 @@ a, p, li { overflow-wrap: break-word; }
 }
 
 
-/* CEO photo changer: cursor / tap / auto, like the hero slideshow */
-.ceo-slider { position: relative; height: 24rem; overflow: hidden; border-radius: 0.75rem; background: #050505; cursor: pointer; outline: none; }
-.ceo-slider:focus-visible { box-shadow: 0 0 0 3px #FFD400; }
+/* CEO photo: single picture */
+.ceo-slider { position: relative; height: 24rem; overflow: hidden; border-radius: 0.75rem; background: #050505; }
 .ceo-slide { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: top; opacity: 0; transform: scale(1.04); transition: opacity 0.8s ease, transform 0.8s ease; }
 .ceo-slide.is-active { opacity: 1; transform: scale(1); }
-.ceo-dots { position: absolute; top: 0.85rem; right: 0.85rem; display: flex; gap: 0.4rem; }
-.ceo-dot { width: 0.6rem; height: 0.6rem; border-radius: 9999px; border: 2px solid #FFD400; background: transparent; }
-.ceo-dot.is-active { background: #FFD400; }
 @media (max-width: 639px) { .ceo-slider { height: 21rem; } }
 
 

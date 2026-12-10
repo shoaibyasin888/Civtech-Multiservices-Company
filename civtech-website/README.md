@@ -17,12 +17,15 @@ Open http://127.0.0.1:8000
 
 ## Production settings
 
-Set these environment variables on the server:
+On Vercel the site runs in production mode automatically and HTTPS is
+forced by Vercel itself, so no environment variables are needed just to
+go live. The one value to add is:
 
-- `ENVIRONMENT=production`
-- `SECRET_KEY` to a long random secret
-- `FORCE_HTTPS=true` when HTTPS is active
 - `SMTP_PASSWORD` set to a Gmail App Password for civtechmultiservicescompany@gmail.com so contact inquiries are emailed (host, port, user, and recipient already default to the company Gmail account; see `.env.example` for the App Password steps). Without it, the production contact form returns a clear WhatsApp fallback instead of silently dropping inquiries.
+
+Recommended, but not required for the site to run: `SECRET_KEY` set to a
+long random secret. On a non-Vercel server, also set
+`ENVIRONMENT=production` and `FORCE_HTTPS=true` when HTTPS is active.
 
 In production mode, Swagger/OpenAPI docs are disabled. Security headers,
 CSRF verification, honeypot anti-spam, input sanitization, and IP rate

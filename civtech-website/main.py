@@ -34,12 +34,26 @@ from starlette.middleware.httpsredirect import HTTPSRedirectMiddleware
 BASE_DIR = Path(__file__).resolve().parent
 load_dotenv(BASE_DIR / ".env")
 
-ENVIRONMENT = os.getenv("ENVIRONMENT", "development").lower()
+IS_VERCEL = bool(os.getenv("VERCEL"))
+# On Vercel the site is public by definition, so default to production
+# (docs off, no silent inquiry storage) even if no env vars are set yet.
+ENVIRONMENT = os.getenv(
+    "ENVIRONMENT", "production" if IS_VERCEL else "development"
+).lower()
 IS_PRODUCTION = ENVIRONMENT == "production"
-FORCE_HTTPS = os.getenv("FORCE_HTTPS", "false").lower() == "true"
+# Vercel already forces HTTPS at the edge; redirecting again inside the
+# function can loop behind its proxy, so only honour FORCE_HTTPS off Vercel.
+FORCE_HTTPS = (
+    os.getenv("FORCE_HTTPS", "false").lower() == "true" and not IS_VERCEL
+)
 SECRET_KEY = os.getenv("SECRET_KEY", "")
 if IS_PRODUCTION and (not SECRET_KEY or SECRET_KEY.startswith("change-me")):
-    raise RuntimeError("Set a strong SECRET_KEY environment variable in production.")
+    # Nothing in the app signs data with SECRET_KEY yet, so a missing one
+    # must never take the whole public site down; warn instead of crashing.
+    logging.getLogger("civtech").warning(
+        "SECRET_KEY is not set; set a long random value in the server "
+        "environment variables."
+    )
 
 COMPANY_EMAIL = "civtechmultiservicescompany@gmail.com"
 logger = logging.getLogger("civtech.contact")
@@ -134,7 +148,7 @@ async def home(request: Request):
         csrf_token,
         httponly=True,
         samesite="lax",
-        secure=FORCE_HTTPS,
+        secure=FORCE_HTTPS or IS_VERCEL,
         max_age=3600,
         path="/",
     )
@@ -242,7 +256,16 @@ async def contact(request: Request, payload: ContactIn):
         )
     else:
         # Local fallback so the form works before SMTP is configured.
-        await run_in_threadpool(_store_inquiry, payload)
+        # Serverless filesystems are read-only, so a failed store must
+        # still give the visitor the WhatsApp fallback, not a bare 500.
+        try:
+            await run_in_threadpool(_store_inquiry, payload)
+        except Exception:
+            logger.exception("Contact form local storage failed")
+            raise HTTPException(
+                status_code=503,
+                detail="Email is temporarily unavailable. Please contact us on WhatsApp.",
+            )
 
     return JSONResponse(
         {"ok": True, "message": "Thank you. Your inquiry has been received."}

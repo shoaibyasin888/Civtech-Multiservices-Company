@@ -74,30 +74,6 @@
   }
 
 
-  // CEO photo changer: auto every 4 seconds, cursor move / tap also changes.
-  var ceoSlider = document.getElementById("ceo-slider");
-  if (ceoSlider) {
-    var ceoSlides = ceoSlider.querySelectorAll(".ceo-slide");
-    var ceoDots = ceoSlider.querySelectorAll(".ceo-dot");
-    var ceoCurrent = 0;
-    var ceoTimer = null;
-    function showCeo(index) {
-      ceoCurrent = (index + ceoSlides.length) % ceoSlides.length;
-      ceoSlides.forEach(function (slide, i) { slide.classList.toggle("is-active", i === ceoCurrent); });
-      ceoDots.forEach(function (dot, i) { dot.classList.toggle("is-active", i === ceoCurrent); });
-    }
-    function nextCeo() { showCeo(ceoCurrent + 1); }
-    function restartCeoTimer() {
-      if (ceoTimer) clearInterval(ceoTimer);
-      ceoTimer = setInterval(nextCeo, 4000);
-    }
-    ceoSlider.addEventListener("mouseenter", function () { nextCeo(); restartCeoTimer(); });
-    ceoSlider.addEventListener("click", function () { nextCeo(); restartCeoTimer(); });
-    ceoSlider.addEventListener("keydown", function (event) {
-      if (event.key === "Enter" || event.key === " ") { event.preventDefault(); nextCeo(); restartCeoTimer(); }
-    });
-    restartCeoTimer();
-  }
 
   var form = document.getElementById("contact-form");
   var status = document.getElementById("form-status");
